@@ -1,0 +1,8 @@
+00:00:04,000 Acá ves cómo se va a construir tu SUM, paso a paso.
+00:00:10,000 Mové la barra y mirá cómo se arma.
+00:00:15,000 Primero los cimientos, después las paredes, el techo,
+00:00:18,090 los caños, los cables
+00:00:21,000 y al final las terminaciones.
+00:00:25,000 Al costado te dice en qué etapa estás,
+00:00:29,000 cuánto falta y qué materiales se usan en ese momento.
+00:00:39,000 Así siempre sabés qué se está haciendo en la obra.
