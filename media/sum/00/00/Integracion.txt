@@ -1,3 +1,0 @@
-Video 0 · Bienvenida
-Insertar en la portada el div de ejemplo.html con su script. Mantener el enlace original a Twinmotion. Colocar 00.png y 00.mp4 en media/bienvenida/ y actualizar las rutas src y poster del fragmento. La reproducción se inicia en el mismo lugar por acción del visitante. Los subtítulos ya están incorporados al MP4. El SRT queda como archivo de edición.
-La mención de las otras presentaciones anticipa la serie completa. Publicar esa versión cuando los demás videos estén disponibles. La placa TOCÁ EL LINK aparece sobre el patio porque el portal no incluye una grabación de WhatsApp.
