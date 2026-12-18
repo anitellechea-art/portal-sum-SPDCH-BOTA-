@@ -1,0 +1,32 @@
+1
+00:00:04,000 --> 00:00:07,490
+El cronograma es el calendario de
+tu obra.
+
+2
+00:00:09,000 --> 00:00:11,570
+Elegí el día en que arranca
+
+3
+00:00:14,000 --> 00:00:16,630
+y si se trabaja también los
+sábados.
+
+4
+00:00:19,000 --> 00:00:21,060
+Todo se acomoda solo.
+
+5
+00:00:23,000 --> 00:00:25,300
+Cada barra es una parte del trabajo
+
+6
+00:00:25,330 --> 00:00:28,600
+y te muestra cuándo empieza y
+cuándo termina.
+
+7
+00:00:32,000 --> 00:00:37,969
+Y acá abajo ves la fecha en que la
+obra queda lista.
+

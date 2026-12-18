@@ -1,0 +1,7 @@
+00:00:04,000 El cronograma es el calendario de tu obra.
+00:00:09,000 Elegí el día en que arranca
+00:00:14,000 y si se trabaja también los sábados.
+00:00:19,000 Todo se acomoda solo.
+00:00:23,000 Cada barra es una parte del trabajo
+00:00:25,330 y te muestra cuándo empieza y cuándo termina.
+00:00:32,000 Y acá abajo ves la fecha en que la obra queda lista.
