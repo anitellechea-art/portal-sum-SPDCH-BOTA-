@@ -1,0 +1,15 @@
+00:00:04,120 Hola, Bota.
+00:00:05,870 Este es el portal de tu SUM,
+00:00:08,560 una página con todo el proyecto.
+00:00:11,310 Te llega como un link, lo tocás
+00:00:13,730 y se abre en el celular o en la compu,
+00:00:15,570 sin instalar nada ni poner contraseñas.
+00:00:18,430 Mejor si al principio lo ves en la computadora, así lo ves todo.
+00:00:23,080 Acá vas a encontrar el video de cómo va a quedar,
+00:00:26,400 un recorrido para mirar cada ambiente,
+00:00:28,520 cómo se construye paso a paso,
+00:00:30,250 cuánto dura la obra
+00:00:31,560 y todos los planos.
+00:00:35,850 En cada parte hay un video cortito
+00:00:38,640 como este que te va a explicar cómo usarla.
+00:00:41,530 ¡Vamos por ello!
