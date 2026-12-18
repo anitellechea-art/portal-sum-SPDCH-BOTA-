@@ -1,0 +1,13 @@
+00:00:05,000 Esto es como estar parado adentro de tu SUM.
+00:00:09,000 Girá la vista con el dedo o con el mouse en la compu,
+00:00:13,000 para mirar para todos lados.
+00:00:16,000 Podés pasar de un ambiente a otro.
+00:00:19,000 Del patio
+00:00:21,000 al garaje,
+00:00:23,000 del garaje a la cocina,
+00:00:25,000 de la cocina al patio, al baño.
+00:00:29,000 ¿Ves estos puntitos?
+00:00:32,000 Si tocás cada uno,
+00:00:35,000 se abre una hoja con lo que hay que comprar para esa parte.
+00:00:40,000 Cuántos ladrillos, cuánta pintura, qué cerámicos.
+00:00:45,000 Para salir, tocá Cerrar.
