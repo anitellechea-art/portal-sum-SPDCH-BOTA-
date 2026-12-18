@@ -1,0 +1,322 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cronograma de obra SUM</title>
+<meta name="claude:search" content="Cronograma de obra de una ampliación con diagrama de Gantt por etapas. Se elige la fecha de inicio y si se trabaja los sábados, y se recalculan fechas, duración y detalle de tareas con cantidades, rendimientos y quién ejecuta cada una. Estilo bordó y dorado.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: cabecera bordó como las planillas del proyecto; controles y resumen; Gantt a ancho completo con scroll propio; supuestos y detalle debajo. */
+:root{
+  --bg:#f7f4f2; --surface:#ffffff; --ink:#2b2125; --muted:#76696d; --line:#e4dcdc;
+  --brand:#5a2230; --brand-ink:#ffffff; --gold:#a9822e; --gold-soft:#f3ead6;
+  --crew:#5a2230; --guild:#b0707e; --supplier:#a9822e; --wait:#c9bfc1;
+  --today:#a9822e;
+  --display:"Noto Serif", Georgia, "Times New Roman", serif;
+  --body:"Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#171214; --surface:#211a1d; --ink:#efe7e9; --muted:#b0a2a6; --line:#3a2f33;
+  --brand:#6b2a3a; --brand-ink:#fff; --gold:#d4b86a; --gold-soft:#3a3122;
+  --crew:#c4566f; --guild:#e0a3b0; --supplier:#d4b86a; --wait:#55494d; --today:#d4b86a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171214; --surface:#211a1d; --ink:#efe7e9; --muted:#b0a2a6; --line:#3a2f33;
+  --brand:#6b2a3a; --brand-ink:#fff; --gold:#d4b86a; --gold-soft:#3a3122;
+  --crew:#c4566f; --guild:#e0a3b0; --supplier:#d4b86a; --wait:#55494d; --today:#d4b86a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.band{background:var(--brand);color:var(--brand-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:26px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);line-height:1.15;margin:6px 0 4px;text-wrap:balance}
+h1 em{font-style:normal;color:#e7cf8f}
+.sub{opacity:.85;max-width:62ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:13px}
+.meta span b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-weight:600}
+main{padding-block:24px 48px;display:grid;gap:28px}
+section{min-width:0}
+h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0 0 10px;color:var(--brand)}
+:root[data-theme="dark"] h2{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2{color:var(--gold)}}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px}
+.field label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+.field input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--brand)}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{border-top:3px solid var(--gold);background:var(--surface);padding:12px 14px}
+.kpi b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.kpi span{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin:0 0 10px}
+.legend i{display:inline-block;width:22px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ganttbox{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.gantt{display:grid;grid-template-columns:minmax(220px,300px) auto;min-width:max-content;font-size:13px}
+.g-head{position:sticky;top:0;background:var(--surface);z-index:2;border-bottom:1px solid var(--line)}
+.g-label{padding:6px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--surface);position:sticky;left:0;z-index:1}
+.g-label .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-label .r{font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.g-stage{grid-column:1 / -1;background:var(--gold-soft);color:var(--ink);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;position:sticky;left:0}
+.g-track{position:relative;border-bottom:1px solid var(--line);height:30px}
+.g-track .wk{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);opacity:.6}
+.bar{position:absolute;top:7px;height:16px;border-radius:3px}
+.bar.crew{background:var(--crew)} .bar.guild{background:var(--guild)} .bar.supplier{background:var(--supplier)}
+.bar.wait{background:repeating-linear-gradient(45deg,var(--wait) 0 4px,transparent 4px 8px);border:1px solid var(--wait)}
+.bar span{position:absolute;left:calc(100% + 6px);top:-1px;white-space:nowrap;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.months{position:relative;height:44px}
+.months .m{position:absolute;top:0;height:22px;padding:3px 6px;font-weight:600;font-size:12px;border-left:1px solid var(--line);white-space:nowrap}
+.months .w{position:absolute;top:22px;height:22px;padding:3px 4px;font-size:11px;color:var(--muted);border-left:1px solid var(--line);white-space:nowrap}
+.tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.stage td{background:var(--gold-soft);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;color:#fff;white-space:nowrap}
+.pill.crew{background:var(--crew)} .pill.guild{background:var(--guild)} .pill.supplier{background:var(--supplier);color:#1d1508} .pill.wait{background:var(--wait);color:var(--ink)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.note h3{margin:0 0 6px;font-size:15px}
+.note ul{margin:0;padding-left:18px}
+.note li{margin:3px 0}
+footer{font-size:12px;color:var(--muted);padding-block:0 32px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+
+<header class="band">
+  <div class="wrap">
+    <div class="eyebrow">Proyecto SUM · Cronograma de obra</div>
+    <h1>Plan de trabajos de la <em>ampliación del SUM</em></h1>
+    <p class="sub">Duraciones calculadas con las cantidades de las planillas de cómputo (entrega final 11/12/2026) y el rendimiento de una cuadrilla de albañilería. Cambiá la fecha de inicio y el cronograma completo se recalcula.</p>
+    <div class="meta">
+      <span><b>Ubicación</b>San Patricio del Chañar, Neuquén</span>
+      <span><b>Cuadrilla supuesta</b>1 oficial especializado · 1 medio oficial · 1 ayudante</span>
+      <span><b>Jornada</b>8 h</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="t-ctrl">
+    <h2 id="t-ctrl">Fecha de inicio</h2>
+    <div class="controls">
+      <div class="field">
+        <label for="start">Inicio de obra</label>
+        <input type="date" id="start" value="2027-03-01">
+        <p class="hint">Si cae sábado o domingo, la obra arranca el lunes siguiente.</p>
+      </div>
+      <div class="field">
+        <label>Días de trabajo</label>
+        <div class="check"><input type="checkbox" id="sat"><label for="sat" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);font-weight:400">Trabajar también los sábados</label></div>
+        <p class="hint">Por defecto, de lunes a viernes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-res">
+    <h2 id="t-res" style="position:absolute;left:-9999px">Resumen</h2>
+    <div class="kpis">
+      <div class="kpi"><b>Inicio</b><span id="k-start">—</span></div>
+      <div class="kpi"><b>Fin estimado</b><span id="k-end">—</span></div>
+      <div class="kpi"><b>Días hábiles de obra</b><span id="k-days">—</span></div>
+      <div class="kpi"><b>Duración</b><span id="k-weeks">—</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-gantt">
+    <h2 id="t-gantt">Diagrama de Gantt</h2>
+    <div class="legend">
+      <span><i style="background:var(--crew)"></i>Cuadrilla de albañilería</span>
+      <span><i style="background:var(--guild)"></i>Gremio especializado</span>
+      <span><i style="background:var(--supplier)"></i>Proveedor</span>
+      <span><i style="background:repeating-linear-gradient(45deg,var(--wait) 0 4px,transparent 4px 8px);border:1px solid var(--wait)"></i>Espera: curado, secado o fabricación</span>
+    </div>
+    <div class="ganttbox"><div class="gantt" id="gantt"></div></div>
+  </section>
+
+  <section aria-labelledby="t-tab">
+    <h2 id="t-tab">Detalle de tareas</h2>
+    <div class="tablebox"><table id="tab">
+      <thead><tr><th>Tarea</th><th>Rubro</th><th class="num">Cantidad</th><th class="num">Rendimiento / jornada</th><th class="num">Días</th><th>Ejecuta</th><th>Inicio</th><th>Fin</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="t-sup">
+    <h2 id="t-sup">Supuestos del cronograma</h2>
+    <div class="notes">
+      <div class="note"><h3>Mano de obra</h3><ul>
+        <li>Una cuadrilla de albañilería: 1 oficial especializado, 1 medio oficial y 1 ayudante, con jornada de 8 h.</li>
+        <li>La cuadrilla hace una tarea por vez; sus tareas van en secuencia.</li>
+        <li>Instalaciones (sanitarista, gasista matriculado, electricista), cielorraso, impermeabilización, pintura y herrería los ejecutan gremios especializados, en paralelo con la cuadrilla cuando la obra lo permite.</li>
+      </ul></div>
+      <div class="note"><h3>Rendimientos</h3><ul>
+        <li>Son rendimientos medios estimados para esta cuadrilla, no medidos en obra. Cada uno figura en el detalle de tareas.</li>
+        <li>Las cantidades salen de las planillas de cómputo de cada rubro.</li>
+        <li>Para un plazo de contrato conviene ajustarlos con el constructor elegido.</li>
+      </ul></div>
+      <div class="note"><h3>Esperas técnicas</h3><ul>
+        <li>Losa: 7 días corridos antes de cargar el contrapiso de pendiente de la cubierta y 21 días de apuntalamiento antes de trabajar el piso interior.</li>
+        <li>Carpeta de cubierta: 7 días de secado antes de la membrana.</li>
+        <li>Carpeta de nivelación: 7 días de secado antes de colocar pisos.</li>
+        <li>Aberturas: 30 días corridos de fabricación desde que se toman las medidas en obra.</li>
+      </ul></div>
+      <div class="note"><h3>No incluye</h3><ul>
+        <li>Feriados, días de lluvia, viento o helada. En invierno conviene sumar margen para hormigones, revoques y pinturas.</li>
+        <li>Demoras de entrega de materiales o de aprobación de instalaciones.</li>
+        <li>Mobiliario y equipamiento fuera del cómputo.</li>
+      </ul></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Proyecto SUM · San Patricio del Chañar, Neuquén · Cronograma estimativo: la fecha de inicio la define el propietario.</footer>
+
+<script>
+(function(){
+/* tipo: crew = cuadrilla · guild = gremio · supplier = proveedor · wait = espera en días corridos */
+const STAGES=[
+ ["obra","Obra gruesa · R01 · R02 · R03 · R09"],
+ ["cub","Cubierta y pluviales · R06 · R07"],
+ ["inst","Instalaciones embutidas · R08 · R10 · R11 · R12"],
+ ["rev","Contrapisos y revoques · R03 · R04 · R05"],
+ ["abc","Aberturas y cielorrasos · R19 · R14"],
+ ["pis","Pisos, parrilla, pérgola y mesadas · R15 · R17 · R18 · Anexo M"],
+ ["term","Pintura, artefactos y entrega · R16 · R13 · R10 · R11"]
+];
+const T=[
+ {id:"c1",st:"obra",n:"Replanteo, limpieza y obrador",r:"—",d:2,t:"crew",dep:[]},
+ {id:"c2",st:"obra",n:"Excavación de zapatas y vigas de fundación",r:"R01",d:3,t:"crew",dep:["c1"]},
+ {id:"c3",st:"obra",n:"Zapatas: armado y hormigonado",r:"R01",q:8.5,u:"m³",rt:3,t:"crew",dep:["c2"]},
+ {id:"c4",st:"obra",n:"Cajón hidrófugo perimetral",r:"R03",q:32.96,u:"ml",rt:16,t:"crew",dep:["c3"]},
+ {id:"c5",st:"obra",n:"Columnas de H°A°",r:"R01",q:13,u:"un",rt:3,t:"crew",dep:["c4"]},
+ {id:"c6",st:"obra",n:"Mampostería de ladrillo hueco 18",r:"R02",q:122.91,u:"m²",rt:12,t:"crew",dep:["c5"]},
+ {id:"c7",st:"obra",n:"Vigas y encadenados",r:"R01",q:13,u:"un",rt:3,t:"crew",dep:["c6"]},
+ {id:"c8",st:"obra",n:"Losa de viguetas, bovedillas y capa de compresión",r:"R01",q:55,u:"m²",rt:15,t:"crew",dep:["c7"]},
+ {id:"w1",st:"obra",n:"Losa apuntalada (curado)",r:"R01",d:21,t:"wait",dep:["c8"]},
+ {id:"c9",st:"obra",n:"Estructura de semicubierta",r:"R01",d:3,t:"crew",dep:["c8"]},
+ {id:"c10",st:"obra",n:"Cerramiento del tanque de reserva",r:"R09",q:12.73,u:"m²",rt:6,t:"crew",dep:["c9"]},
+ {id:"c12",st:"cub",n:"Contrapiso de pendiente y carpeta de cubierta",r:"R06",q:55,u:"m²",rt:20,t:"crew",dep:["c11",{id:"c8",lag:7}]},
+ {id:"w2",st:"cub",n:"Secado de carpeta de cubierta",r:"R06",d:7,t:"wait",dep:["c12"]},
+ {id:"g1",st:"cub",n:"Membrana, babetas y juntas",r:"R06",q:55,u:"m²",rt:30,t:"guild",who:"Impermeabilizador",dep:["w2"]},
+ {id:"c13",st:"cub",n:"Bajadas y desagües pluviales",r:"R07",d:2,t:"crew",dep:["c12"]},
+ {id:"p0",st:"inst",n:"Cloaca enterrada y cámaras",r:"R08",d:3,t:"guild",who:"Sanitarista",dep:["c6"]},
+ {id:"c11",st:"inst",n:"Canaletas en muros para instalaciones",r:"—",d:2,t:"crew",dep:["c10"]},
+ {id:"p1",st:"inst",n:"Agua fría y caliente y desagües embutidos",r:"R08 · R10",d:4,t:"guild",who:"Sanitarista",dep:["c11"]},
+ {id:"gs1",st:"inst",n:"Cañería de gas embutida y prueba",r:"R11",d:3,t:"guild",who:"Gasista matriculado",dep:["c11"]},
+ {id:"e1",st:"inst",n:"Cañerías y cajas eléctricas",r:"R12",d:4,t:"guild",who:"Electricista",dep:["c11"]},
+ {id:"c14",st:"rev",n:"Aislación horizontal y film bajo contrapiso",r:"R03",q:61.83,u:"m²",rt:30,t:"crew",dep:["c13","p0","w1"]},
+ {id:"c15",st:"rev",n:"Contrapisos (interior de hormigón y exterior de cascotes)",r:"R04",q:61.83,u:"m²",rt:20,t:"crew",dep:["c14"]},
+ {id:"c16",st:"rev",n:"Revoque grueso interior",r:"R05",q:107.14,u:"m²",rt:15,t:"crew",dep:["c15","p1","gs1","e1"]},
+ {id:"c17",st:"rev",n:"Azotado hidrófugo exterior",r:"R05",q:87.74,u:"m²",rt:45,t:"crew",dep:["c16"]},
+ {id:"c18",st:"rev",n:"Revoque grueso exterior",r:"R05",q:87.74,u:"m²",rt:15,t:"crew",dep:["c17"]},
+ {id:"c19",st:"rev",n:"Revoque fino interior",r:"R05",q:107.14,u:"m²",rt:20,t:"crew",dep:["c18","a1"]},
+ {id:"c20",st:"rev",n:"Revoque fino exterior",r:"R05",q:87.74,u:"m²",rt:20,t:"crew",dep:["c19"]},
+ {id:"c21",st:"rev",n:"Carpeta de nivelación",r:"R04",q:61.83,u:"m²",rt:25,t:"crew",dep:["c20"]},
+ {id:"w3",st:"rev",n:"Secado de carpeta de nivelación",r:"R04",d:7,t:"wait",dep:["c21"]},
+ {id:"a0",st:"abc",n:"Fabricación de aberturas",r:"R19",d:30,t:"wait",dep:["c6"]},
+ {id:"a1",st:"abc",n:"Colocación de aberturas",r:"R19",q:8,u:"un",rt:4,t:"supplier",who:"Proveedor de aberturas",dep:["a0","c18"]},
+ {id:"e2",st:"abc",n:"Cableado y tablero",r:"R12",d:3,t:"guild",who:"Electricista",dep:["c19"]},
+ {id:"d1",st:"abc",n:"Cielorraso de placas de yeso",r:"R14",q:47.64,u:"m²",rt:8,t:"guild",who:"Colocador de placas",dep:["e2"]},
+ {id:"c22",st:"pis",n:"Parrilla, asador y mesada auxiliar",r:"R17",d:6,t:"crew",dep:["c21"]},
+ {id:"h1",st:"pis",n:"Pérgola metálica y entablonado",r:"R18",d:4,t:"guild",who:"Herrero",dep:["c20"]},
+ {id:"c23",st:"pis",n:"Pisos y revestimientos cerámicos",r:"R15",q:97.66,u:"m²",rt:10,t:"crew",dep:["c22","w3"]},
+ {id:"c24",st:"pis",n:"Mueble, mesada y barra: base",r:"Anexo M",d:3,t:"crew",dep:["c23"]},
+ {id:"m1",st:"pis",n:"Terminación de mesada y barra",r:"Anexo M",d:3,t:"supplier",who:"Marmolería / aplicador",dep:["c24"]},
+ {id:"pt1",st:"term",n:"Base coat en paredes lisas",r:"R16",q:33.08,u:"m²",rt:25,t:"guild",who:"Pintor",dep:["d1","c23"]},
+ {id:"pt2",st:"term",n:"Texturado, látex y pintura exterior",r:"R16",q:156.83,u:"m²",rt:30,t:"guild",who:"Pintor",dep:["pt1"]},
+ {id:"p2",st:"term",n:"Artefactos sanitarios y grifería",r:"R10",d:2,t:"guild",who:"Sanitarista",dep:["m1"]},
+ {id:"gs2",st:"term",n:"Conexión de artefactos de gas",r:"R11",d:2,t:"guild",who:"Gasista matriculado",dep:["m1"]},
+ {id:"e3",st:"term",n:"Artefactos de iluminación y mecanismos",r:"R13",q:30,u:"un",rt:15,t:"guild",who:"Electricista",dep:["pt2"]},
+ {id:"c25",st:"term",n:"Limpieza final y entrega",r:"—",d:2,t:"crew",dep:["e3","p2","gs2","g1","h1"]}
+];
+const WHO={crew:"Cuadrilla",guild:"Gremio",supplier:"Proveedor",wait:"Espera"};
+const MS=86400000;
+const $=s=>document.querySelector(s);
+const fmtN=(v,dec)=>v.toLocaleString("es-AR",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const fmtD=d=>d.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short",year:"numeric"}).replace(/\./g,"");
+const fmtShort=d=>d.toLocaleDateString("es-AR",{day:"numeric",month:"short"}).replace(/\./g,"");
+function parse(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?new Date(+m[1],+m[2]-1,+m[3]):new Date(2027,2,1);}
+function add(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function days(t){return t.d!=null?t.d:Math.ceil(t.q/t.rt-1e-9);}
+
+function schedule(start,sat){
+  const work=d=>{const w=d.getDay();return w>=1&&w<=5||(sat&&w===6);};
+  const next=d=>{let x=new Date(d);while(!work(x))x=add(x,1);return x;};
+  const byId={};T.forEach(t=>byId[t.id]=t);
+  const done={};
+  const calc=t=>{
+    if(done[t.id])return done[t.id];
+    let es=new Date(start);
+    t.dep.forEach(p=>{const id=typeof p==="string"?p:p.id,lag=typeof p==="string"?0:p.lag;
+      const r=calc(byId[id]);const c=add(r.end,1+lag);if(c>es)es=c;});
+    const n=days(t);let s,e;
+    if(t.t==="wait"){s=es;e=add(s,n-1);}
+    else{s=next(es);e=new Date(s);let k=1;while(k<n){e=add(e,1);if(work(e))k++;}}
+    return done[t.id]={start:s,end:e,n:n};
+  };
+  T.forEach(calc);
+  let end=new Date(start);T.forEach(t=>{if(done[t.id].end>end)end=done[t.id].end;});
+  let wd=0;for(let d=new Date(start);d<=end;d=add(d,1))if(work(d))wd++;
+  return {r:done,end,wd};
+}
+
+function render(){
+  const sat=$("#sat").checked;
+  let s0=parse($("#start").value);
+  const work=d=>{const w=d.getDay();return w>=1&&w<=5||(sat&&w===6);};
+  while(!work(s0))s0=add(s0,1);
+  const {r,end,wd}=schedule(s0,sat);
+  $("#k-start").textContent=fmtD(s0);
+  $("#k-end").textContent=fmtD(end);
+  $("#k-days").textContent=wd;
+  const cal=Math.round((end-s0)/MS)+1;
+  $("#k-weeks").textContent=fmtN(cal/7,0)+" semanas · "+fmtN(cal/30.4,1)+" meses";
+
+  const PX=7, span=Math.round((end-s0)/MS)+8, W=span*PX;
+  const g=$("#gantt");g.innerHTML="";
+  const h1=document.createElement("div");h1.className="g-head g-label";h1.style.top="0";h1.innerHTML='<span class="n" style="font-weight:600">Tarea</span><span class="r">días</span>';
+  const h2=document.createElement("div");h2.className="g-head months";h2.style.width=W+"px";
+  for(let d=new Date(s0.getFullYear(),s0.getMonth(),1);d<=add(end,7);d=new Date(d.getFullYear(),d.getMonth()+1,1)){
+    const x=Math.max(0,Math.round((d-s0)/MS))*PX;
+    const m=document.createElement("div");m.className="m";m.style.left=x+"px";{const t=d.toLocaleDateString("es-AR",{month:"long"})+" "+d.getFullYear();m.textContent=t.charAt(0).toUpperCase()+t.slice(1);}h2.appendChild(m);
+  }
+  const mondays=[];let wk=1;
+  for(let d=new Date(s0);d<=add(end,7);d=add(d,1)){if(d.getDay()===1){mondays.push(d);}}
+  mondays.forEach((d,i)=>{const w=document.createElement("div");w.className="w";w.style.left=Math.round((d-s0)/MS)*PX+"px";w.textContent="S"+(i+1);h2.appendChild(w);});
+  g.append(h1,h2);
+  const tb=$("#tab tbody");tb.innerHTML="";
+  STAGES.forEach(([k,label])=>{
+    const rows=T.filter(t=>t.st===k).sort((a,b)=>r[a.id].start-r[b.id].start||r[a.id].end-r[b.id].end);
+    const st=document.createElement("div");st.className="g-stage";st.textContent=label;g.appendChild(st);
+    const tr0=document.createElement("tr");tr0.className="stage";tr0.innerHTML='<td colspan="8">'+label+'</td>';tb.appendChild(tr0);
+    rows.forEach(t=>{
+      const R=r[t.id];
+      const lab=document.createElement("div");lab.className="g-label";
+      lab.innerHTML='<span class="n" title="'+t.n+'">'+t.n+'</span><span class="r">'+R.n+(t.t==="wait"?" c":"")+'</span>';
+      const tr=document.createElement("div");tr.className="g-track";tr.style.width=W+"px";
+      mondays.forEach(d=>{const l=document.createElement("div");l.className="wk";l.style.left=Math.round((d-s0)/MS)*PX+"px";tr.appendChild(l);});
+      const b=document.createElement("div");b.className="bar "+t.t;
+      const x=Math.round((R.start-s0)/MS)*PX, w=(Math.round((R.end-R.start)/MS)+1)*PX;
+      b.style.left=x+"px";b.style.width=Math.max(w,4)+"px";
+      b.title=t.n+" · "+fmtD(R.start)+" → "+fmtD(R.end);
+      const sp=document.createElement("span");sp.textContent=fmtShort(R.start)+" – "+fmtShort(R.end)+(t.who?" · "+t.who:"");b.appendChild(sp);
+      tr.appendChild(b);g.append(lab,tr);
+      const row=document.createElement("tr");
+      const qty=t.q!=null?fmtN(t.q,t.q%1?2:0)+" "+t.u:"—";
+      const rate=t.rt!=null?fmtN(t.rt,0)+" "+t.u:(t.t==="wait"?"días corridos":"estimado");
+      row.innerHTML='<td>'+t.n+'</td><td>'+t.r+'</td><td class="num">'+qty+'</td><td class="num">'+rate+'</td><td class="num">'+R.n+(t.t==="wait"?" c":"")+'</td><td><span class="pill '+t.t+'">'+(t.who||WHO[t.t])+'</span></td><td class="date">'+fmtShort(R.start)+'</td><td class="date">'+fmtShort(R.end)+'</td>';
+      tb.appendChild(row);
+    });
+  });
+  try{localStorage.setItem("sum-gantt",JSON.stringify({s:$("#start").value,sat}));}catch(e){}
+}
+try{const v=JSON.parse(localStorage.getItem("sum-gantt")||"null");if(v){if(v.s)$("#start").value=v.s;$("#sat").checked=!!v.sat;}}catch(e){}
+$("#start").addEventListener("change",render);
+$("#start").addEventListener("input",render);
+$("#sat").addEventListener("change",render);
+render();
+})();
+</script>
+
+</body></html>
