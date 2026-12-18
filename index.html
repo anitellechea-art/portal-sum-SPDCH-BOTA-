@@ -266,6 +266,7 @@ footer{border-top:3px solid var(--accent)}
 .tools-grid .tool em{font-style:normal;font-size:13px;color:var(--accent);margin-top:auto;padding-top:8px}
 .win{position:fixed;inset:0;z-index:60;background:rgba(20,10,14,.78);display:none;align-items:center;justify-content:center;padding:3vh 3vw}
 .win.open{display:flex}
+.win.full{padding:0}.win.full .win-box{width:100%;height:100%;max-width:none;border-radius:0}
 .win-box{width:min(1280px,100%);height:min(88vh,820px);background:#fff;display:flex;flex-direction:column;border-radius:3px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .win-top{display:flex;align-items:center;gap:14px;padding:10px 14px;background:var(--accent);color:#fff}
 .win-top h3{flex:1;margin:0;font:400 20px/1.2 var(--display);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -305,10 +306,9 @@ footer{border-top:3px solid var(--accent)}
         <div>
           <p class="lead" id="heroLead"></p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn" href="https://youtu.be/aGXh3DtRBAk" target="_blank" rel="noopener">▶ Ver el video</a>
-            <a class="btn ghost" href="#documentacion">Ver documentación</a>
-            <a class="btn ghost" href="#recorrido-3d">Recorré el proyecto</a>
             <button class="how" type="button" data-vid="00"><span>▶</span> Bienvenida: cómo usar este portal</button>
+            <a class="btn" href="https://youtu.be/aGXh3DtRBAk" target="_blank" rel="noopener">▶ Video del proyecto</a>
+            <a class="btn ghost" href="#documentacion">Ver documentación</a>
             <a class="btn ghost" id="heroDrive" href="#">Abrir carpeta en Drive</a>
           </div>
         </div>
@@ -495,14 +495,13 @@ const PROYECTO = {
       ["Instalaciones: electricidad, agua, cloacal, pluviales y gas (A-05 a A-10)", true],
       ["Detalles, carpinterías, isla, cocina y parrilla (A-11 a A-17)", true],
       ["Parrilla y bacha intercambiadas en el patio", true] ]},
-    { t:"Cómputo y plan de obra", estado:"doing", items:[
+    { t:"Cómputo y plan de obra", estado:"done", items:[
       ["Cómputo de materiales por rubro (01 a 19, 14A y Anexo M)", true],
       ["Libro de planillas con diseño único · 17/12/2026", true],
       ["Compras de la obra: pedidos por proveedor para WhatsApp", true],
-      ["Cronograma de obra con fecha editable", true],
-      ["Panorámicas 360° del patio con la parrilla en su nuevo lugar", false],
-      ["Pedido de presupuestos a contratistas", false] ]},
+      ["Cronograma de obra con fecha editable", true] ]},
     { t:"Obra", estado:"todo", items:[
+      ["Pedido de presupuestos a contratistas", false],
       ["Fecha de inicio definida por el propietario", false],
       ["Visitas de obra y actas", false],
       ["Entrega final", false] ]}
@@ -534,7 +533,7 @@ const PROYECTO = {
     { cod:"A-15", t:"Isla y barra", rubro:"Detalles", esc:"1:20", fmt:"PDF", rev:"—", fecha:"Dic. 2026", img:"laminas/A-15.jpg", drive:"https://drive.google.com/drive/folders/1AXDS4uw0gba9yhmabiB5YWUnGzBJjPV3?usp=sharing" },
     { cod:"A-16", t:"Mueble y mesada de cocina", rubro:"Detalles", esc:"1:25", fmt:"PDF", rev:"—", fecha:"Dic. 2026", img:"laminas/A-16.jpg", drive:"https://drive.google.com/drive/folders/1AXDS4uw0gba9yhmabiB5YWUnGzBJjPV3?usp=sharing" },
     { cod:"A-17", t:"Parrilla", rubro:"Detalles", esc:"1:20", fmt:"PDF", rev:"—", fecha:"Dic. 2026", img:"laminas/A-17.jpg", drive:"https://drive.google.com/drive/folders/1AXDS4uw0gba9yhmabiB5YWUnGzBJjPV3?usp=sharing" },
-    { cod:"LIBRO", t:"Libro de planillas de materiales · rubros 01 a 19, 14A y Anexo M", rubro:"Cómputo", esc:"—", fmt:"PDF · 45 p.", rev:"Final", fecha:"17/12/2026", img:"laminas/LIBRO.jpg", drive:"https://drive.google.com/drive/folders/1toblXjWZJy0gKy3kNyhZPJKaVpY8jeVV?usp=sharing" }
+    { cod:"LIBRO", t:"Libro de planillas de materiales · rubros 01 a 19, 14A y Anexo M", rubro:"Cómputo", esc:"—", fmt:"PDF · 45 p.", rev:"Final", fecha:"17/12/2026", img:"laminas/LIBRO.jpg", pdf:"laminas/SUM_Libro_de_planillas.pdf", drive:"https://drive.google.com/drive/folders/1toblXjWZJy0gKy3kNyhZPJKaVpY8jeVV?usp=sharing" }
   ],
   /* Carpeta de Drive con los PDF finales para plotter o imprenta.
      Compartida como "Cualquier persona con el enlace · Lector" para que la imprenta pueda abrirla. */
@@ -609,7 +608,7 @@ function openWin(h){
   if(h.video && h.inner) body.innerHTML = `<video src="${esc(h.inner)}" ${h.poster?`poster="${esc(h.poster)}"`:""} controls autoplay playsinline controlslist="nodownload" oncontextmenu="return false"></video>`;
   else if(h.inner) body.innerHTML = `<iframe src="${esc(h.inner)}" title="${esc(h.t)}" allow="fullscreen; accelerometer; gyroscope" allowfullscreen></iframe>`;
   else { window.open(h.url, "_blank", "noopener"); return; }
-  w.classList.add("open"); document.body.style.overflow = "hidden"; $("#winClose").focus();
+  w.classList.toggle("full", !(h.video && h.inner)); w.classList.add("open"); document.body.style.overflow = "hidden"; $("#winClose").focus();
 }
 function closeWin(){ $("#win").classList.remove("open"); $("#winBody").innerHTML = ""; document.body.style.overflow = ""; }
 $("#winClose").onclick = closeWin;
@@ -689,6 +688,7 @@ $("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); 
 $("#sheetRows").addEventListener("click", e => {
   const b = e.target.closest("button[data-cod]"); if(!b) return;
   const l = PROYECTO.laminas.find(x => x.cod === b.dataset.cod);
+  if(l.pdf){ if(matchMedia("(max-width:720px)").matches) window.open(l.pdf, "_blank", "noopener"); else openWin({t:l.t, inner:l.pdf}); return; }
   openViewer(`${l.cod} · ${l.t}`, l.img ? `<img src="${l.img}" alt="${esc(l.t)}">` : placeholder(l.cod, "plano"),
     `Escala ${l.esc} · ${l.fmt} · Rev. ${l.rev}`, l.drive);
 });
