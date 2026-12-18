@@ -1,0 +1,34 @@
+1
+00:00:04,000 --> 00:00:07,730
+Arriba de todo están los planos de
+tu obra.
+
+2
+00:00:09,000 --> 00:00:12,180
+Pasalos con las flechas o
+deslizando el dedo.
+
+3
+00:00:14,000 --> 00:00:17,930
+Si tocás uno, se ve grande para
+mirarlo con detalle.
+
+4
+00:00:21,000 --> 00:00:24,200
+Abajo de cada plano dice qué
+muestra.
+
+5
+00:00:25,000 --> 00:00:28,810
+La planta, la fachada, la
+instalación eléctrica,
+
+6
+00:00:30,000 --> 00:00:31,930
+etcétera, etcétera.
+
+7
+00:00:33,000 --> 00:00:37,427
+Son los mismos que va a usar el
+constructor.
+
