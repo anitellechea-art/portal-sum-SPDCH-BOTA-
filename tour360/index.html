@@ -1,0 +1,347 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Proyecto SUM 360</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>/* Pannellum 2.5.6, https://github.com/mpetroff/pannellum */
+.pnlm-container{margin:0;padding:0;overflow:hidden;position:relative;cursor:default;width:100%;height:100%;font-family:Helvetica,"Nimbus Sans L","Liberation Sans",Arial,sans-serif;background:#f4f4f4 url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2267%22%20height%3D%22100%22%20viewBox%3D%220%200%2067%20100%22%3E%0A%3Cpath%20stroke%3D%22%23ccc%22%20fill%3D%22none%22%20d%3D%22M33.5%2C50%2C0%2C63%2C33.5%2C75%2C67%2C63%2C33.5%2C50m-33.5-50%2C67%2C25m-0.5%2C0%2C0%2C75m-66.5-75%2C67-25m-33.5%2C75%2C0%2C25m0-100%2C0%2C50%22%2F%3E%0A%3C%2Fsvg%3E%0A') repeat;-webkit-user-select:none;-khtml-user-select:none;-moz-user-select:none;-o-user-select:none;-ms-user-select:none;user-select:none;outline:0;line-height:1.4;contain:content}.pnlm-container *{box-sizing:content-box}.pnlm-ui{position:absolute;width:100%;height:100%;z-index:1}.pnlm-grab{cursor:grab;cursor:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%2226%22%20width%3D%2226%22%3E%0A%3Cpath%20stroke%3D%22%23000%22%20stroke-width%3D%221px%22%20fill%3D%22%23fff%22%20d%3D%22m15.3%2020.5s6.38-6.73%204.64-8.24-3.47%201.01-3.47%201.01%203.61-5.72%201.41-6.49c-2.2-0.769-3.33%204.36-3.33%204.36s0.873-5.76-1.06-5.76-1.58%205.39-1.58%205.39-0.574-4.59-2.18-4.12c-1.61%200.468-0.572%205.51-0.572%205.51s-1.58-4.89-2.93-3.79c-1.35%201.11%200.258%205.25%200.572%206.62%200.836%202.43%202.03%202.94%202.17%205.55%22%2F%3E%0A%3C%2Fsvg%3E%0A') 12 8,default}.pnlm-grabbing{cursor:grabbing;cursor:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%2226%22%20width%3D%2226%22%3E%0A%3Cpath%20stroke%3D%22%23000%22%20stroke-width%3D%221px%22%20fill%3D%22%23fff%22%20d%3D%22m15.3%2020.5s5.07-5.29%203.77-6.74c-1.31-1.45-2.53%200.14-2.53%200.14s2.74-3.29%200.535-4.06c-2.2-0.769-2.52%201.3-2.52%201.3s0.81-2.13-1.12-2.13-1.52%201.77-1.52%201.77-0.261-1.59-1.87-1.12c-1.61%200.468-0.874%202.17-0.874%202.17s-0.651-1.55-2-0.445c-1.35%201.11-0.68%202.25-0.365%203.62%200.836%202.43%202.03%202.94%202.17%205.55%22%2F%3E%0A%3C%2Fsvg%3E%0A') 12 8,default}.pnlm-sprite{background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2226%22%20height%3D%22208%22%3E%0A%3Ccircle%20fill-opacity%3D%22.78%22%20cy%3D%22117%22%20cx%3D%2213%22%20r%3D%2211%22%20fill%3D%22%23fff%22%2F%3E%0A%3Ccircle%20fill-opacity%3D%22.78%22%20cy%3D%22143%22%20cx%3D%2213%22%20r%3D%2211%22%20fill%3D%22%23fff%22%2F%3E%0A%3Ccircle%20cy%3D%22169%22%20cx%3D%2213%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%2F%3E%0A%3Ccircle%20cy%3D%22195%22%20cx%3D%2213%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%2F%3E%0A%3Ccircle%20cx%3D%2213%22%20cy%3D%22195%22%20r%3D%222.5%22%2F%3E%0A%3Cpath%20d%3D%22m5%2083v6h2v-4h4v-2zm10%200v2h4v4h2v-6zm-5%205v6h6v-6zm-5%205v6h6v-2h-4v-4zm14%200v4h-4v2h6v-6z%22%2F%3E%0A%3Cpath%20d%3D%22m13%20110a7%207%200%200%200%20-7%207%207%207%200%200%200%207%207%207%207%200%200%200%207%20-7%207%207%200%200%200%20-7%20-7zm-1%203h2v2h-2zm0%203h2v5h-2z%22%2F%3E%0A%3Cpath%20d%3D%22m5%2057v6h2v-4h4v-2zm10%200v2h4v4h2v-6zm-10%2010v6h6v-2h-4v-4zm14%200v4h-4v2h6v-6z%22%2F%3E%0A%3Cpath%20d%3D%22m17%2038v2h-8v-2z%22%2F%3E%0A%3Cpath%20d%3D%22m12%209v3h-3v2h3v3h2v-3h3v-2h-3v-3z%22%2F%3E%0A%3Cpath%20d%3D%22m13%20136-6.125%206.125h4.375v7.875h3.5v-7.875h4.375z%22%2F%3E%0A%3Cpath%20d%3D%22m10.428%20173.33v-5.77l5-2.89v5.77zm1-1.73%203-1.73-3.001-1.74z%22%2F%3E%0A%3C%2Fsvg%3E%0A')}.pnlm-container:-moz-full-screen{height:100%!important;width:100%!important;position:static!important}.pnlm-container:-webkit-full-screen{height:100%!important;width:100%!important;position:static!important}.pnlm-container:-ms-fullscreen{height:100%!important;width:100%!important;position:static!important}.pnlm-container:fullscreen{height:100%!important;width:100%!important;position:static!important}.pnlm-render-container{cursor:inherit;position:absolute;height:100%;width:100%}.pnlm-controls{margin-top:4px;background-color:#fff;border:1px solid #999;border-color:rgba(0,0,0,0.4);border-radius:3px;cursor:pointer;z-index:2;-webkit-transform:translateZ(9999px);transform:translateZ(9999px)}.pnlm-control:hover{background-color:#f8f8f8}.pnlm-controls-container{position:absolute;top:0;left:4px;z-index:1}.pnlm-zoom-controls{width:26px;height:52px}.pnlm-zoom-in{width:100%;height:50%;position:absolute;top:0;border-radius:3px 3px 0 0}.pnlm-zoom-out{width:100%;height:50%;position:absolute;bottom:0;background-position:0 -26px;border-top:1px solid #ddd;border-top-color:rgba(0,0,0,0.10);border-radius:0 0 3px 3px}.pnlm-fullscreen-toggle-button,.pnlm-orientation-button,.pnlm-hot-spot-debug-indicator{width:26px;height:26px}.pnlm-hot-spot-debug-indicator{position:absolute;top:50%;left:50%;width:26px;height:26px;margin:-13px 0 0 -13px;background-color:rgba(255,255,255,0.5);border-radius:13px;display:none}.pnlm-orientation-button-inactive{background-position:0 -156px}.pnlm-orientation-button-active{background-position:0 -182px}.pnlm-fullscreen-toggle-button-inactive{background-position:0 -52px}.pnlm-fullscreen-toggle-button-active{background-position:0 -78px}.pnlm-panorama-info{position:absolute;bottom:4px;background-color:rgba(0,0,0,0.7);border-radius:0 3px 3px 0;padding-right:10px;color:#fff;text-align:left;display:none;z-index:2;-webkit-transform:translateZ(9999px);transform:translateZ(9999px)}.pnlm-title-box{position:relative;font-size:20px;display:table;padding-left:5px;margin-bottom:3px}.pnlm-author-box{position:relative;font-size:12px;display:table;padding-left:5px}.pnlm-load-box{position:absolute;top:50%;left:50%;width:200px;height:150px;margin:-75px 0 0 -100px;background-color:rgba(0,0,0,0.7);border-radius:3px;text-align:center;font-size:20px;display:none;color:#fff}.pnlm-load-box p{margin:20px 0}.pnlm-lbox{position:absolute;top:50%;left:50%;width:20px;height:20px;margin:-10px 0 0 -10px;display:none}.pnlm-loading{animation-duration:1.5s;-webkit-animation-duration:1.5s;animation-name:pnlm-mv;-webkit-animation-name:pnlm-mv;animation-iteration-count:infinite;-webkit-animation-iteration-count:infinite;animation-timing-function:linear;-webkit-animation-timing-function:linear;height:10px;width:10px;background-color:#fff;position:relative}@keyframes pnlm-mv{from{left:0;top:0}25%{left:10px;top:0}50%{left:10px;top:10px}75%{left:0;top:10px}to{left:0;top:0}}@-webkit-keyframes pnlm-mv{from{left:0;top:0}25%{left:10px;top:0}50%{left:10px;top:10px}75%{left:0;top:10px}to{left:0;top:0}}.pnlm-load-button{position:absolute;top:50%;left:50%;width:200px;height:100px;margin:-50px 0 0 -100px;background-color:rgba(0,0,0,.7);border-radius:3px;text-align:center;font-size:20px;display:table;color:#fff;cursor:pointer}.pnlm-load-button:hover{background-color:rgba(0,0,0,.8)}.pnlm-load-button p{display:table-cell;vertical-align:middle}.pnlm-info-box{font-size:15px;position:absolute;top:50%;left:50%;width:200px;height:150px;margin:-75px 0 0 -100px;background-color:#000;border-radius:3px;display:table;text-align:center;color:#fff;table-layout:fixed}.pnlm-info-box a,.pnlm-author-box a{color:#fff;word-wrap:break-word;overflow-wrap:break-word}.pnlm-info-box p{display:table-cell;vertical-align:middle;padding:0 5px 0 5px}.pnlm-error-msg{display:none}.pnlm-about-msg{font-size:11px;line-height:11px;color:#fff;padding:5px 8px 5px 8px;background:rgba(0,0,0,0.7);border-radius:3px;position:absolute;top:50px;left:50px;display:none;opacity:0;-moz-transition:opacity .3s ease-in-out;-webkit-transition:opacity .3s ease-in-out;-o-transition:opacity .3s ease-in-out;-ms-transition:opacity .3s ease-in-out;transition:opacity .3s ease-in-out;z-index:1}.pnlm-about-msg a:link,.pnlm-about-msg a:visited{color:#fff}.pnlm-about-msg a:hover,.pnlm-about-msg a:active{color:#eee}.pnlm-hotspot-base{position:absolute;visibility:hidden;cursor:default;vertical-align:middle;top:0;z-index:1}.pnlm-hotspot{height:26px;width:26px;border-radius:13px}.pnlm-hotspot:hover{background-color:rgba(255,255,255,0.2)}.pnlm-hotspot.pnlm-info{background-position:0 -104px}.pnlm-hotspot.pnlm-scene{background-position:0 -130px}div.pnlm-tooltip span{visibility:hidden;position:absolute;border-radius:3px;background-color:rgba(0,0,0,0.7);color:#fff;text-align:center;max-width:200px;padding:5px 10px;margin-left:-220px;cursor:default}div.pnlm-tooltip:hover span{visibility:visible}div.pnlm-tooltip:hover span:after{content:'';position:absolute;width:0;height:0;border-width:10px;border-style:solid;border-color:rgba(0,0,0,0.7) transparent transparent transparent;bottom:-20px;left:-10px;margin:0 50%}.pnlm-compass{position:absolute;width:50px;height:50px;right:4px;bottom:4px;border-radius:25px;background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%2250%22%20width%3D%2250%22%3E%0A%3Cpath%20d%3D%22m24.5078%206-3.2578%2018h7.5l-3.25781-18h-0.984376zm-3.2578%2020%203.2578%2018h0.9844l3.2578-18h-7.5zm1.19531%200.9941h5.10938l-2.5547%2014.1075-2.5547-14.1075z%22%2F%3E%0A%3C%2Fsvg%3E%0A');cursor:default;display:none}.pnlm-world{position:absolute;left:50%;top:50%}.pnlm-face{position:absolute;-webkit-transform-origin:0 0;transform-origin:0 0}.pnlm-dragfix,.pnlm-preview-img{position:absolute;height:100%;width:100%}.pnlm-preview-img{background-size:cover;background-position:center}.pnlm-lbar{width:150px;margin:0 auto;border:#fff 1px solid;height:6px}.pnlm-lbar-fill{background:#fff;height:100%;width:0}.pnlm-lmsg{font-size:12px}.pnlm-fade-img{position:absolute;top:0;left:0}.pnlm-pointer{cursor:pointer}</style>
+<style>
+/* Layout: obra-sheet header · 360 viewer as the main sheet · side "ficha" panel with the linked cómputo */
+:root{
+  --paper:#f6f3f0; --sheet:#ffffff; --ink:#221b1c; --muted:#6f6566; --line:#e1d8d4;
+  --wine:#69182d; --wine-soft:#f5e9ec; --on-wine:#ffffff; --stage:#151213;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#171314; --sheet:#211b1c; --ink:#efe8e6; --muted:#a99c9d; --line:#3a3032;
+  --wine:#d77d93; --wine-soft:#3a2229; --on-wine:#1b1012; --stage:#0d0b0b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#171314; --sheet:#211b1c; --ink:#efe8e6; --muted:#a99c9d; --line:#3a3032;
+  --wine:#d77d93; --wine-soft:#3a2229; --on-wine:#1b1012; --stage:#0d0b0b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+
+.top{padding-block:14px 10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--sheet)}
+.top-row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;max-width:1500px;margin:0 auto}
+.studio{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);font-weight:600}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,3vw,30px);margin:0;letter-spacing:-.01em;line-height:1.05}
+.loc{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;max-width:1500px;margin:12px auto 0;padding-bottom:4px;scrollbar-width:thin}
+.tab{flex:none;border:1px solid var(--line);background:transparent;border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab:hover{border-color:var(--wine)}
+.tab[aria-current="true"]{background:var(--wine);border-color:var(--wine);color:var(--on-wine)}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:14px;max-width:1500px;margin:0 auto;padding-block:14px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.viewer{position:relative;min-width:0;border-radius:12px;overflow:hidden;background:var(--stage);height:min(74vh,760px);min-height:380px}
+#pano{position:absolute;inset:0}
+.vlabel{position:absolute;left:12px;top:12px;z-index:3;background:rgba(18,14,15,.72);color:#fff;border-radius:8px;padding:7px 11px;pointer-events:none;max-width:calc(100% - 24px)}
+.vlabel b{font-family:var(--f-display);font-size:16px;display:block}
+.vlabel span{font-size:12.5px;opacity:.82}
+.vctrl{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;gap:6px}
+.vctrl button{height:40px;min-width:40px;padding:0 11px;border:0;border-radius:9px;background:rgba(255,255,255,.94);color:#69182d;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;background:rgba(18,14,15,.72);color:#fff;font-size:12.5px;border-radius:999px;padding:6px 12px;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+.legend{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;gap:10px;align-items:center;background:rgba(18,14,15,.72);color:#fff;font-size:12px;border-radius:8px;padding:6px 10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-3px;margin-right:5px}
+.legend .li{background:#fff;border:2px solid #69182d}
+.legend .ln{background:#69182d;border:2px solid #fff;border-radius:5px}
+
+/* hotspots */
+#pano .pnlm-render-container::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.26) 100%)}
+.pnlm-hotspot-base.hs{cursor:pointer;z-index:3}
+.hs-info{width:36px;height:36px;border-radius:50%;background:#fff;color:#69182d;border:2px solid #69182d;display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:11.5px;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .15s}
+.hs-info:hover,.hs-info.is-active{transform:scale(1.14);background:#69182d;color:#fff;border-color:#fff}
+.hs-info .tip,.hs-nav .tip{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);background:rgba(18,14,15,.9);color:#fff;font-family:var(--f-body);font-weight:600;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.hs-info:hover .tip{opacity:1}
+.hs-nav{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px 0 9px;border-radius:8px;background:#69182d;color:#fff;border:2px solid rgba(255,255,255,.85);font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:transform .15s}
+.hs-nav:hover{transform:scale(1.06)}
+.hs-nav svg{width:15px;height:15px;flex:none}
+
+/* panel */
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0;align-self:start;max-height:min(74vh,760px);overflow:auto}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.panel h2{font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.code{display:inline-grid;place-items:center;min-width:34px;height:26px;padding:0 7px;border-radius:6px;background:var(--wine);color:var(--on-wine);font-family:var(--f-mono);font-weight:600;font-size:12px;margin-right:8px;vertical-align:3px}
+.rubro{display:inline-block;background:var(--wine-soft);color:var(--wine);font-weight:600;font-size:13px;border-radius:6px;padding:4px 8px}
+.sec{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.sec h3{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
+.sec p{margin:0}
+.intro{color:var(--muted);margin:0}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:transparent;border-radius:8px;padding:9px 10px;cursor:pointer}
+.pbtn:hover{border-color:var(--wine)}
+.pbtn .num{font-family:var(--f-mono);font-weight:600;font-size:12px;color:var(--wine);min-width:30px}
+.pbtn .nm{flex:1;min-width:0;font-weight:600;font-size:14px}
+.pbtn .pg{font-size:12px;color:var(--muted);white-space:nowrap}
+.thumb{display:block;width:100%;margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:zoom-in;padding:0;background:#fff}
+.thumb img{display:block;width:100%;height:auto}
+.back{border:0;background:none;color:var(--wine);font-weight:600;cursor:pointer;padding:0;margin-bottom:10px}
+.none{color:var(--muted);font-size:14px}
+details summary{cursor:pointer;font-weight:600;color:var(--wine)}
+
+/* sheet modal */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(15,11,12,.78);display:flex;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.modal[hidden]{display:none}
+.mbox{margin:auto;background:var(--sheet);border-radius:12px;width:min(980px,100%);height:100%;display:flex;flex-direction:column;overflow:hidden}
+.mhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
+.mhead b{flex:1;min-width:160px;font-family:var(--f-display);font-size:17px}
+.mtools{display:flex;gap:6px}
+.mtools button{height:36px;min-width:36px;padding:0 10px;border:1px solid var(--line);background:transparent;border-radius:8px;font-weight:700;cursor:pointer;color:var(--wine)}
+.pages{flex:1;overflow:auto;background:var(--paper);padding:14px;--z:1}
+.pages img{display:block;margin:0 auto 14px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15);width:calc(100% * var(--z));max-width:none}
+.pages.fit img{width:auto;max-width:100%;max-height:calc(100% - 4px)}
+.pages.fit{overflow-x:hidden}
+
+@media (max-width:920px){
+  .main{grid-template-columns:1fr}
+  .viewer{height:62vh;min-height:330px}
+  .panel{max-height:none}
+  .legend{display:none}
+  .hint{top:auto;bottom:62px}
+  .hs-nav{height:32px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body>*:not(#modal){display:none!important}
+  #modal{position:static;background:none;padding:0;display:block}
+  .mbox{width:auto;height:auto;border-radius:0;display:block}
+  .mhead{display:none}
+  .pages,.pages.fit{overflow:visible;background:none;padding:0}
+  .pages img,.pages.fit img{width:100%!important;max-width:100%!important;max-height:none!important;box-shadow:none;margin:0;break-after:page}
+}
+</style>
+
+<header class="top">
+  <div class="top-row">
+    <span class="studio">AT · Arquitectura</span>
+    <h1>Proyecto SUM</h1>
+    <span class="loc">San Patricio del Chañar · Neuquén · Recorrido 360 con cómputo de materiales</span>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Ambientes"></nav>
+</header>
+
+<div class="main">
+  <section class="viewer" aria-label="Visor 360">
+    <div id="pano"></div>
+    <div class="vlabel"><b id="sTitle"></b><span id="sSub"></span></div>
+    <div class="legend"><span><i class="li"></i>Ver rubro y planilla</span><span><i class="ln"></i>Ir a otro ambiente</span></div>
+    <div class="hint" id="hint">Arrastrá para mirar alrededor · tocá las siglas</div>
+    <div class="vctrl">
+      <button id="zOut" type="button" aria-label="Alejar">−</button>
+      <button id="zFit" type="button">Vista inicial</button>
+      <button id="zIn" type="button" aria-label="Acercar">+</button>
+    </div>
+  </section>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mbox">
+    <div class="mhead">
+      <b id="mTitle"></b>
+      <div class="mtools">
+        <button id="pOut" type="button" aria-label="Alejar planilla">−</button>
+        <button id="pFit" type="button">Hoja entera</button>
+        <button id="pIn" type="button" aria-label="Acercar planilla">+</button>
+        <button id="pPrint" type="button" hidden>Imprimir / PDF</button>
+        <button id="pClose" type="button" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="pages fit" id="pages"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+<script>
+const PLAN={
+ r01:{t:"Estructura y fundaciones",n:"01",p:1}, r02:{t:"Mampostería",n:"02",p:2},
+ r03:{t:"Aislaciones hidrófugas",n:"03",p:1}, r04:{t:"Contrapisos y carpetas",n:"04",p:2},
+ r05:{t:"Revoques interiores y exteriores",n:"05",p:2}, r06:{t:"Cubierta",n:"06",p:1},
+ r07:{t:"Desagües pluviales",n:"07",p:1}, r08:{t:"Instalación cloacal",n:"08",p:3},
+ r09:{t:"Tanque de reserva",n:"09",p:1}, r10:{t:"Agua fría y caliente",n:"10",p:4},
+ r11:{t:"Instalación de gas",n:"11",p:3}, r12:{t:"Instalación eléctrica",n:"12",p:4},
+ r13:{t:"Iluminación y artefactos",n:"13",p:3}, r14:{t:"Cielorraso de placas de yeso",n:"14",p:2},
+ r14a:{t:"Cielorraso PVC 10 mm (alternativa)",n:"14A",p:2}, r15:{t:"Pisos y revestimientos",n:"15",p:3},
+ r16:{t:"Pintura, texturado y preparación",n:"16",p:2}, r17:{t:"Parrilla",n:"17",p:2},
+ r18:{t:"Pérgola",n:"18",p:1}, r19:{t:"Carpinterías",n:"19",p:1},
+ rm:{t:"Mesadas y barra",n:"M",p:2,anexo:true}
+};
+const lab=k=>PLAN[k].anexo?`Anexo ${PLAN[k].n}`:`Rubro ${PLAN[k].n}`;
+const ORDER=Object.keys(PLAN);
+const pages=k=>Array.from({length:PLAN[k].p},(_,i)=>`planillas/${k}_${i+1}.jpg`);
+
+// i = info (abre ficha + planillas), n = navegación
+const SCENES={
+ acceso:{title:"Acceso y fachada",sub:"Vista desde la calle",yaw:3,pitch:1,hfov:32,minHfov:14,hs:[
+  ["i",-11.5,1,"P","Pintura y texturado de fachada","r16","Volumen azul: revestimiento plástico texturado Azul Océano (30,76 m², sin la cara exterior de la medianera M6). Volumen blanco: pintura exterior lisa Pure White SW 7005 sobre base coat (22,65 m², sin la cara exterior de M10).","Superficies, base coat, fijadores, colores y cantidades."],
+  ["i",-4,5,"OG","Obra gruesa",["r01","r02","r03","r05"],"Estructura de hormigón H-21 con losa de viguetas, muros de ladrillo hueco 18×18×33, cajón hidrófugo y revoques exteriores con azotado hidrófugo.","Un rubro por etapa: estructura, mampostería, aislaciones y revoques."],
+  ["i",-10.3,7.6,"TQ","Tanque de reserva",["r09","r10"],"Recinto de ladrillo hueco de 1,70 × 1,65 m y 1,90 m de alto, abierto arriba, sobre perfiles C100. Tanque elevado de 850 L.","Recinto y estructura (Rubro 09) y conexiones de agua (Rubro 10)."],
+  ["i",4,3.8,"CU","Cubierta",["r06","r07"],"Cubierta de 55 m² con hormigón de pendiente alivianado, carpeta, membrana líquida acrílica blanca y manta geotextil.","Pendientes, aislación e impermeabilización (Rubro 06); salidas de cubierta y bajadas (Rubro 07)."],
+  ["i",-5,-2.5,"A","Aberturas de fachada","r19","Portón eléctrico PG 2,60 × 2,25 m, banderola V2 de 2 hojas sobre el portón y ventana V1 de 3 hojas corredizas (2,78 × 1,78 m) en aluminio línea Módena.","Medidas, cantidades, vidrio Float 4 mm y especificación de cada abertura."],
+  ["i",0.2,-4.3,"IE","Iluminación exterior",["r13","r12"],"Volumen azul: dos apliques Candil Oda 2 LED negros, uno a cada lado del portón. Volumen blanco: dos apliques bidireccionales LED 6 W y dos artefactos empotrados en el alero del acceso.","Artefactos (Rubro 13) y circuito de iluminación exterior (Rubro 12)."],
+  ["i",12,0.3,"DP","Desagües pluviales","r07","Bajada de chapa negra rectangular 100 × 50 mm del volumen blanco sobre el frente, alimentada por un capitel exterior.","Bajadas de chapa 100 × 50 mm, capitel, piletas de patio con rejilla y colector enterrado PVC Ø110."],
+  ["i",7.5,-7,"PE","Piso exterior de acceso",["r15","r04"],"San Lorenzo Portland gris 33×33 antideslizante sobre contrapiso y carpeta (retiro: 5,54 m²).","Piso y cajas de compra (Rubro 15); contrapiso y carpeta (Rubro 04)."],
+  ["i",26,4,"AE","Acometida eléctrica","r12","Alimentación monofásica 220 V. Tablero principal en la entrada del garaje, con diferencial general y 8 circuitos.","Tablero, circuitos, conductores, canalizaciones y bocas."],
+  ["n",-15,-7,"Entrar al SUM","garage"]]},
+ garage:{title:"Garage / SUM",sub:"Salón principal",yaw:-20,pitch:0,hfov:100,hs:[
+  ["i",-100,-40,"PI","Piso",["r15","r04","r03"],"Cerámica Cortines Portland Steel 50×50 (21,09 m²), apta vehículo, sobre contrapiso de H°A° de 10 cm con malla Q188 y aislación hidrófuga.","Piso (Rubro 15), contrapiso con malla (Rubro 04) y aislación bajo contrapiso (Rubro 03)."],
+  ["i",-60,55,"C","Cielorraso",["r14","r14a"],"Dos alternativas: placa de yeso 9,5 mm con perfilería galvanizada, o machimbre de PVC blanco 10 mm (21,09 m²).","Una planilla por alternativa; no se suman entre sí."],
+  ["i",-9,40,"IL","Iluminación",["r13","r12"],"Seis spots embutidos GU10 LED 7 W 3000 K y tres apliques de pared Dicroled.","Artefactos (Rubro 13) y circuito de iluminación interior (Rubro 12)."],
+  ["i",-133,43,"IL","Aplique de pared",["r13","r12"],"Aplique de pared 1L Dicroled spot blanco/madera, GU10 LED 7 W 3000 K. Son tres en el garage.","Artefacto L5 (Rubro 13) y boca de iluminación (Rubro 12)."],
+  ["i",-114,18.5,"IL","Aplique de pared",["r13","r12"],"Aplique de pared 1L Dicroled spot blanco/madera, GU10 LED 7 W 3000 K. Son tres en el garage.","Artefacto L5 (Rubro 13) y boca de iluminación (Rubro 12)."],
+  ["i",95,30,"IL","Aplique de pared",["r13","r12"],"Aplique de pared 1L Dicroled spot blanco/madera, GU10 LED 7 W 3000 K. Son tres en el garage.","Artefacto L5 (Rubro 13) y boca de iluminación (Rubro 12)."],
+  ["i",1,21,"AA","Aire acondicionado","r12","Tomas dedicadas para equipos split sobre viga a 2,25 m, con circuito propio.","Circuitos de aire acondicionado, conductores y protecciones."],
+  ["i",-65,-12,"TB","Calefactor tiro balanceado","r11","Calefactor de tiro balanceado de 5.000 kcal/h con llave de paso 1/2″.","Cañería acero–polietileno, derivaciones, llaves y ventilaciones."],
+  ["i",60,-10,"A","Portón, banderola y puerta",["r19"],"Portón eléctrico PG 2,60 × 2,25 m, banderola V2, puerta de entrada PE 0,80 × 2,05 m con fijo superior y celosía de aluminio de 3 paños.","Medidas, cantidades y especificación de cada abertura."],
+  ["i",-90,5,"MU","Muros",["r02","r05","r16"],"Ladrillo hueco con revoque grueso y fino, terminado en revestimiento plástico texturado Azul Océano (45,35 m²).","Mampostería (Rubro 02), revoques (Rubro 05) y texturado (Rubro 16)."],
+  ["n",-35,-8,"Hacia la cocina","paso"],
+  ["n",21,-6,"Salir al acceso","acceso"]]},
+ paso:{title:"Paso a cocina",sub:"Desde el garage hacia cocina y pérgola",yaw:20,pitch:0,hfov:100,hs:[
+  ["i",-46,-24,"TB","Calefactor tiro balanceado","r11","Calefactor de tiro balanceado de 5.000 kcal/h.","Cañería, derivaciones, llaves y ventilaciones."],
+  ["i",110,-10,"TB","Calefactor tiro balanceado","r11","Calefactor de tiro balanceado de 5.000 kcal/h bajo la ventana, con llave de paso 1/2″.","Cañería acero–polietileno, derivaciones, llaves y ventilaciones."],
+  ["i",90,8,"A","Ventana V1","r19","3 hojas corredizas, medida total 2,78 × 1,78 m según A-01/A-12, aluminio línea Módena. El despiece de hojas queda a verificar en obra.","Medidas, vidrio Float 4 mm y configuración."],
+  ["i",140,-3,"A","Portón, banderola y puerta","r19","Portón eléctrico PG 2,60 × 2,25 m, banderola V2 superior y puerta de entrada PE 0,80 × 2,05 m con fijo superior.","Medidas, cantidades y especificación de cada abertura."],
+  ["i",10,18,"A","Corrediza V4","r19","4 hojas corredizas / puerta balcón de 0,88 × 2,25 m, ancho total 3,68 m, aluminio línea Módena.","Medidas, vidrio Float 4 mm y configuración."],
+  ["i",51,14,"IL","Colgantes de cocina",["r13","r12"],"Dos colgantes media campana blancos sobre la barra y spots embutidos.","Artefactos (Rubro 13) y circuito (Rubro 12)."],
+  ["i",26,4,"R","Revestimiento de cocina","r15","Subway blanco biselado 7,5×15 en U, a altura completa de 2,30 m (12,72 m²).","Superficie y cajas de compra."],
+  ["i",30,-50,"PI","Piso",["r15","r04"],"Cerámica Cortines Portland Steel 50×50 sobre contrapiso y carpeta.","Piso (Rubro 15) y contrapiso (Rubro 04)."],
+  ["i",-150,60,"C","Cielorraso",["r14","r14a"],"Placa de yeso o machimbre de PVC 10 mm, según alternativa.","Una planilla por alternativa."],
+  ["n",60,-12,"Entrar a la cocina","cocina"],
+  ["n",-6,-8,"Salir a la pérgola","pergola"],
+  ["n",-120,12,"Volver al garage","garage"]]},
+ cocina:{title:"Cocina / comedor",sub:"Vista desde la mesada",yaw:0,pitch:-6,hfov:100,hs:[
+  ["i",0,-26,"M","Barra",["rm","r10","r08"],"Barra de 2,00 × 0,60 m y 0,90 m de altura, con mueble interior de melamina gris. Dos opciones no acumulables: hormigón con microcemento, o granito Gris Mara con laterales Retak.","Barra y mueble (Anexo M), agua (Rubro 10) y desagüe a cámara desengrasadora (Rubro 08)."],
+  ["i",108,-24,"MT","Mesada de cocina",["rm","r10","r08","r12"],"Mesada de 2,45 × 0,60 m con perforación para bacha y cooktop. Mismas dos opciones que la barra: hormigón con microcemento o granito Gris Mara.","Mesada (Anexo M), agua (Rubro 10), desagüe (Rubro 08) y tomas de mesada (Rubro 12)."],
+  ["i",-100,6,"R","Revestimiento","r15","Subway blanco biselado 7,5×15 en U, a altura completa de 2,30 m (12,72 m²; 13,99 m² de compra con desperdicio).","Superficie y cajas de compra."],
+  ["i",-19,10,"IL","Iluminación",["r13","r12"],"Dos colgantes media campana, seis spots GU10 LED y tira LED bajo alacena 4000 K.","Artefactos (Rubro 13) y circuito (Rubro 12)."],
+  ["i",-40,50,"C","Cielorraso con cajón",["r14","r14a"],"Placa de yeso con cajón descendido 0,30 m, o machimbre de PVC 10 mm (16,34 m² + frente del cajón).","Una planilla por alternativa."],
+  ["i",-80,22,"MU","Muros",["r02","r05","r16"],"Ladrillo hueco revocado, base coat y látex interior liso Pure White (10,43 m²; el resto lleva Subway).","Mampostería, revoques y pintura."],
+  ["i",-58,-4,"A","Ventana V1","r19","3 hojas corredizas, medida total 2,78 × 1,78 m según A-01/A-12, aluminio línea Módena. El despiece de hojas queda a verificar en obra.","Medidas, vidrio Float 4 mm y configuración."],
+  ["i",44,8,"A","Corrediza V4","r19","4 hojas corredizas / puerta balcón, ancho total 3,68 m.","Medidas, vidrio Float 4 mm y configuración."],
+  ["i",-31,-14,"TB","Calefactor tiro balanceado","r11","Calefactor de tiro balanceado de 5.000 kcal/h.","Cañería, derivaciones, llaves y ventilaciones."],
+  ["i",-140,-60,"G","Cocina a gas","r11","Cocina de 10.000 kcal/h con llave de paso 1/2″.","Ramal, llave y conexión reglamentaria."],
+  ["i",-60,-55,"PI","Piso",["r15","r04"],"Cerámica Cortines Portland Steel 50×50 (20,47 m²).","Piso (Rubro 15) y contrapiso (Rubro 04)."],
+  ["n",0,-6,"Volver al garage","garage"],
+  ["n",62,-8,"Salir a la pérgola","pergola"]]},
+ pergola:{title:"Pérgola y parrilla",sub:"Expansión exterior",yaw:15,pitch:4,hfov:88,hs:[
+  ["i",12,28,"PG","Pérgola","r18","Marco de caño 8 × 8 cm y 7 travesaños 8 × 4 cm en negro, 24 listones de madera 2″ × ½″. Medida 3,78 × 2,57 m, apoyada en los muros y en una columna de esquina de caño 100 × 100 mm.","Estructura, madera, canaleta, bajada y terminación."],
+  ["i",-30,20,"M","Muros del sector parrilla",["r02","r05"],"Muros del sector parrilla en ladrillo hueco 18×18×33: M8 (parrilla, lateral de pérgola y medianera) 2,56 × 3,30 m y M9 (pared trasera de la parrilla) 1,10 × 3,30 m.","Mampostería (Rubro 02, muros M8 y M9) y revoques del sector parrilla (Rubro 05)."],
+  ["i",-17,5,"PR","Parrilla",["r17"],"Cuerpo de ladrillo hueco del 12 con refuerzo Ø10, hogar refractario (2,56 m²), conducto Ø200 y revestimiento cementicio claro.","Materiales y componentes del asador."],
+  ["i",-6,-6,"MP","Mesada de parrilla",["r17","r10","r08","r11"],"Mesada de hormigón 1,07 × 0,62 m con microcemento, a la derecha de la parrilla: bacha de acero inoxidable 0,60 × 0,40 m, monocomando y dos puertas de chapa negra N.º 18. Junto a la bacha va el termotanque a gas de 50 L.","Mesada (Rubro 17), agua y termotanque (Rubro 10), desagüe (Rubro 08) y gas del termotanque (Rubro 11)."],
+  ["i",20,-24,"PE","Piso exterior",["r15","r04"],"San Lorenzo Portland gris 33×33 antideslizante (patio: 9,76 m²).","Piso (Rubro 15) y contrapiso exterior (Rubro 04)."],
+  ["i",24,14,"IL","Iluminación de pérgola",["r13","r12"],"Tres colgantes jaula Ferrolux negros bajo la pérgola y un aplique direccional sobre la bacha de la parrilla.","Artefactos (Rubro 13) y circuito de iluminación exterior y pérgola (Rubro 12)."],
+  ["i",66,30,"P","Pintura de fachada","r16","Volumen azul con revestimiento plástico texturado Azul Océano.","Superficies, preparación y colores."],
+  ["i",82,44,"TQ","Tanque de reserva",["r09","r10"],"Recinto de ladrillo abierto arriba, con tanque elevado de 850 L.","Recinto (Rubro 09) y conexiones (Rubro 10)."],
+  ["i",78,14,"A","Ventana del baño V3","r19","1 hoja banderola de 1,30 × 0,30 m, aluminio línea Módena.","Medidas y especificación."],
+  ["n",29,-3,"Cocina","cocina"],
+  ["n",46,-12,"Baño","bano"],
+  ["n",-150,-10,"Patio y piscina","patio"]]},
+ bano:{title:"Baño",sub:"Ducha, sanitarios y lavatorio",yaw:-22,pitch:-4,hfov:92,hs:[
+  ["i",-58,6,"D","Ducha",["r15","r10","r08"],"Revestimiento Buzios gris rústico 20×20 hasta cielorraso. Agua fría y caliente y desagüe a pileta de patio.","Revestimiento (Rubro 15), agua (Rubro 10) y desagüe (Rubro 08)."],
+  ["i",60,10,"R","Revestimiento","r15","Buzios gris rústico 20×20 hasta cielorraso (23,17 m²).","Superficie y cajas de compra."],
+  ["i",-40,-50,"PI","Piso",["r15","r04"],"Buzios gris rústico 20×20 antideslizante (4,79 m²).","Piso (Rubro 15) y contrapiso (Rubro 04)."],
+  ["i",1,-24,"S","Inodoro y bidet",["r08","r10"],"Inodoro a colector Ø110; bidet a pileta de patio Ø40. Alimentación de agua fría y caliente.","Desagües (Rubro 08) y agua (Rubro 10)."],
+  ["i",8,-6,"V","Lavatorio",["r08","r10","r13"],"Lavatorio con desagüe Ø40 y aplique Dicroled sobre el espejo.","Desagüe, agua y artefacto de iluminación."],
+  ["i",-32,24,"A","Ventana V3","r19","1 hoja banderola de 1,30 × 0,30 m, aluminio línea Módena.","Medidas y especificación."],
+  ["i",-8,46,"IL","Iluminación",["r13","r12"],"Dos spots herméticos Lucciola 206 Hermes GU10.","Artefactos (Rubro 13) y circuito (Rubro 12)."],
+  ["i",8,62,"C","Cielorraso",["r14","r14a"],"Placa de yeso antihumedad 12,5 mm o machimbre de PVC 10 mm (4,79 m²).","Una planilla por alternativa."],
+  ["n",-12,8,"Salir a la pérgola","pergola"]]},
+ patio:{title:"Patio y piscina",sub:"Vista general del fondo",yaw:-5,pitch:2,hfov:85,hs:[
+  ["i",-22,10,"EX","Expansión posterior",["r15","r17","r18"],"Piso exterior, parrilla y pérgola.","Cada rubro con su planilla."],
+  ["i",-39,4,"M","Muros del sector parrilla",["r02","r05"],"Muros del sector parrilla en ladrillo hueco 18×18×33: M8 (parrilla, lateral de pérgola y medianera) 2,56 × 3,30 m y M9 (pared trasera de la parrilla) 1,10 × 3,30 m.","Mampostería (Rubro 02, muros M8 y M9) y revoques del sector parrilla (Rubro 05)."],
+  ["i",12,10,"P","Fachada posterior","r16","Volumen azul con revestimiento plástico texturado Azul Océano.","Superficies, preparación y colores."],
+  ["i",17,26,"TQ","Tanque y reserva de agua",["r09","r10"],"Tanque elevado de 850 L en recinto de ladrillo. Cisterna enterrada de 500 L con bomba elevadora en el patio.","Recinto (Rubro 09) y sistema de agua (Rubro 10)."],
+  ["n",-22,-7,"Ir a la pérgola","pergola"]]}
+};
+const TABS=["acceso","garage","paso","cocina","pergola","bano","patio"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const arrow='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let viewer, current="acceso", activeEl=null;
+
+function hotspotsFor(key){
+  return SCENES[key].hs.map((h,i)=>{
+    if(h[0]==="n") return {pitch:h[2],yaw:h[1],cssClass:"hs",createTooltipFunc:(d)=>{d.innerHTML=`<div class="hs-nav" role="button" tabindex="0" aria-label="${esc(h[3])}">${arrow}${esc(h[3])}</div>`;bindKey(d)},clickHandlerFunc:()=>viewer.loadScene(h[4])};
+    const info={code:h[3],title:h[4],plans:[].concat(h[5]),mat:h[6],det:h[7]};
+    return {pitch:h[2],yaw:h[1],cssClass:"hs",createTooltipFunc:(d)=>{d.innerHTML=`<div class="hs-info" role="button" tabindex="0" aria-label="${esc(h[4])}">${esc(h[3])}<span class="tip">${esc(h[4])}</span></div>`;bindKey(d)},clickHandlerFunc:(e)=>select(info,e.currentTarget.querySelector('.hs-info'))};
+  });
+}
+function bindKey(d){d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.click()}})}
+
+function buildViewer(){
+  const scenes={};
+  for(const k of TABS){const s=SCENES[k];scenes[k]={type:"equirectangular",panorama:`pano/${k}.jpg`,yaw:s.yaw,pitch:s.pitch,hfov:s.hfov,minHfov:s.minHfov||40,maxHfov:110,hotSpots:hotspotsFor(k)}}
+  viewer=pannellum.viewer('pano',{default:{firstScene:current,autoLoad:true,sceneFadeDuration:600,showControls:false,mouseZoom:true,compass:false},scenes});
+  viewer.on('scenechange',k=>{current=k;sceneUI()});
+  viewer.on('mousedown',()=>{$('hint').style.opacity=0});
+  viewer.on('touchstart',()=>{$('hint').style.opacity=0});
+}
+
+function sceneUI(){
+  const s=SCENES[current];
+  $('sTitle').textContent=s.title;$('sSub').textContent=s.sub;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.k===current));
+  activeEl=null; overview();
+}
+
+function planList(keys){
+  return `<ul class="plist">${keys.map(k=>`<li><button class="pbtn" type="button" data-plan="${k}"><span class="num">${PLAN[k].anexo?"Anx ":"R"}${PLAN[k].n}</span><span class="nm">${esc(PLAN[k].t)}</span><span class="pg">${PLAN[k].p} ${PLAN[k].p>1?'hojas':'hoja'}</span></button></li>`).join('')}</ul>`;
+}
+function overview(){
+  const s=SCENES[current];
+  const keys=ORDER.filter(k=>s.hs.some(h=>h[0]==="i"&&[].concat(h[5]).includes(k)));
+  $('panel').innerHTML=`<p class="eyebrow">Ambiente</p><h2>${esc(s.title)}</h2>
+   <p class="intro">Tocá una sigla blanca sobre la imagen para ver el material y abrir su planilla de cómputo. Las flechas bordó te llevan a otro ambiente.</p>
+   <div class="sec"><h3>Rubros en este ambiente</h3>${keys.length?planList(keys):'<p class="none">Sin planillas vinculadas.</p>'}</div>
+   <div class="sec"><details><summary>Todas las planillas del proyecto</summary><div style="margin-top:10px">${planList(ORDER)}</div></details></div>`;
+}
+function select(info,el){
+  if(activeEl) activeEl.classList.remove('is-active');
+  activeEl=el; if(el) el.classList.add('is-active');
+  const rub=info.plans.length?info.plans.map(k=>`${lab(k)} · ${PLAN[k].t}`).join(' + '):'Equipamiento';
+  $('panel').innerHTML=`<button class="back" type="button" id="back">← ${esc(SCENES[current].title)}</button>
+   <p class="eyebrow">Elemento seleccionado</p>
+   <h2><span class="code">${esc(info.code)}</span>${esc(info.title)}</h2>
+   <span class="rubro">${esc(rub)}</span>
+   <div class="sec"><h3>Material / sistema</h3><p>${esc(info.mat)}</p></div>
+   ${info.det?`<div class="sec"><h3>Qué computa la planilla</h3><p>${esc(info.det)}</p></div>`:''}
+   <div class="sec"><h3>Planilla de cómputo</h3>${info.plans.length?planList(info.plans)+`<button class="thumb" type="button" data-plan="${info.plans[0]}" aria-label="Abrir planilla"><img src="${pages(info.plans[0])[0]}" alt="Vista previa de la planilla ${esc(PLAN[info.plans[0]].t)}"></button>`:'<p class="none">Este elemento no tiene planilla de cómputo vinculada.</p>'}</div>`;
+  $('panel').scrollTop=0;
+  $('back').onclick=()=>{if(activeEl)activeEl.classList.remove('is-active');activeEl=null;overview()};
+}
+
+// planillas
+let z=1,fit=true;
+function applyZ(){const p=$('pages');p.classList.toggle('fit',fit);p.style.setProperty('--z',z)}
+function openPlan(k){
+  $('mTitle').textContent=`${lab(k)} · ${PLAN[k].t}`;
+  $('pages').innerHTML=pages(k).map((src,i)=>`<img src="${src}" alt="${esc(PLAN[k].t)}, hoja ${i+1}">`).join('');
+  z=1;fit=true;applyZ();$('modal').hidden=false;$('pages').scrollTop=0;$('pClose').focus();
+}
+function closePlan(){$('modal').hidden=true}
+$('pIn').onclick=()=>{if(fit){fit=false;z=1}else z=Math.min(2.5,z+.25);applyZ()};
+$('pOut').onclick=()=>{if(fit){fit=false;z=.8}else z=Math.max(.5,z-.25);applyZ()};
+$('pFit').onclick=()=>{fit=true;z=1;applyZ()};
+$('pClose').onclick=closePlan;
+try{if(window.self===window.top){$('pPrint').hidden=false;$('pPrint').onclick=()=>{fit=true;applyZ();window.print()}}}catch(e){}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closePlan()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closePlan()});
+$('panel').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(b)openPlan(b.dataset.plan)});
+
+// tabs + view controls
+$('tabs').innerHTML=TABS.map(k=>`<button class="tab" type="button" data-k="${k}">${esc(SCENES[k].title)}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b&&b.dataset.k!==current)viewer.loadScene(b.dataset.k)});
+$('zIn').onclick=()=>viewer.setHfov(viewer.getHfov()-10);
+$('zOut').onclick=()=>viewer.setHfov(viewer.getHfov()+10);
+$('zFit').onclick=()=>{const s=SCENES[current];viewer.lookAt(s.pitch,s.yaw,s.hfov,800)};
+
+buildViewer(); sceneUI();
+</script>
+
+</body></html>
