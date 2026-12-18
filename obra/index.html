@@ -110,6 +110,11 @@ h3.sec{margin:10px 0 4px;font:700 10px/1 var(--sans);letter-spacing:1.3px;text-t
 .night #cursor{background:#e3cf9a}
 #cursor:before{content:"";position:absolute;left:-5px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--bordo);border:2px solid var(--glass)}
 .night #cursor:before{background:#e3cf9a}
+#tlMin{border:1px solid var(--line);background:transparent;border-radius:3px;padding:5px 8px;font:600 11px var(--sans);color:var(--mute);cursor:pointer;white-space:nowrap}
+#tlMin:hover{color:var(--bordo);border-color:var(--bordo)}
+.grow{height:10px;margin:1px 0}.grow .gb{top:2px;height:7px}.grow .gl{font-size:9.5px;line-height:10px}
+#tl.min .grow{height:4px;margin:1px 0}#tl.min .grow .gb{top:0;height:4px}#tl.min .grow .gl{display:none}
+#tl.min #tlTop{margin-bottom:5px}
 #months{position:relative;height:14px;margin-top:4px;font:600 9.5px var(--sans);color:var(--mute);letter-spacing:.6px}
 #months span{position:absolute;top:0;border-left:1px solid var(--hair);padding-left:4px;text-transform:uppercase}
 
@@ -258,6 +263,7 @@ table.g tr.stg td{font:700 13px var(--display);padding-top:12px;border-bottom:0}
     <div><div id="date">—</div><div id="week">—</div></div>
     <label id="startBox"><span class="l">Inicio de obra</span><input type="date" id="startIn" aria-label="Fecha de inicio de obra"><span id="startNote"></span></label>
     <label id="satBox" title="Trabajar también los sábados"><input type="checkbox" id="satIn"> Sábados</label>
+    <button id="tlMin" type="button" title="Achicar o agrandar el cronograma">▾ Achicar</button>
     <div id="speed"><button data-s="0.5">Lento</button><button data-s="1" class="on">Normal</button><button data-s="2.5">Rápido</button></div>
   </div>
   <div id="gwrap"><div id="gstrip"></div><div id="cursor"></div></div>
@@ -601,7 +607,8 @@ plane(-70,-14.4,80,-11.8,0.10,MATE.vereda,true);
 // árboles
 const FOL_MAT=NB({vertexColors:true,roughness:.95});
 const FOL_COLS=[0x5c7a3c,0x6a8744,0x76914d,0x55703a,0x7f9852].map(c=>new THREE.Color(c));
-function arbol(x,y,s=1,par=ENV,shadow=true){const g=new THREE.Group();par.add(g);
+const TREES=[];
+function arbol(x,y,s=1,par=ENV,shadow=true){const g=new THREE.Group();par.add(g);TREES.push({g,c:P(x,y,2.6*s),r:2.2*s});
   const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.09*s,0.14*s,2.4*s,7),MATE.tronco);tr.position.copy(P(x,y,1.2*s));tr.castShadow=shadow;g.add(tr);
   const n=8+Math.floor(Math.random()*4), geos=[];
   for(let i=0;i<n;i++){const r=(0.55+Math.random()*0.45)*s;const ge=new THREE.IcosahedronGeometry(r,2);
@@ -1369,6 +1376,10 @@ let userMoved=false; controls.addEventListener('start',()=>{userMoved=true;camAn
    ============================================================ */
 const clock=new THREE.Clock();
 let prevStage=-1;
+const _seg=new THREE.Vector3(),_rel=new THREE.Vector3();
+function hideTrees(){const a=camera.position,b=controls.target;_seg.subVectors(b,a);const L2=_seg.lengthSq()||1;
+  for(const t of TREES){_rel.subVectors(t.c,a);const k=Math.max(0,Math.min(1,_rel.dot(_seg)/L2));
+    const d=_rel.addScaledVector(_seg,-k).length();t.g.visible=!(d<t.r+0.8&&k<0.97)&&t.c.distanceTo(a)>t.r+2;}}
 function loop(){
   requestAnimationFrame(loop);
   const dt=Math.min(0.05,clock.getDelta());
@@ -1380,6 +1391,7 @@ function loop(){
     prevStage=si; }
   if(camAnim){camAnim.t=Math.min(1,camAnim.t+dt/2.2);const k=ss(0,1,camAnim.t);camera.position.lerpVectors(camAnim.p0,camAnim.p1,k);controls.target.lerpVectors(camAnim.t0,camAnim.t1,k);if(camAnim.t>=1)camAnim=null;}
   controls.update();
+  hideTrees();
   if(FX.on&&FX.composer){FX.ao.enabled=FX.aoOK;FX.composer.render();} else renderer.render(scene,camera);
 }
 function resize(){renderer.setSize(innerWidth,innerHeight);if(FX.composer){FX.composer.setSize(innerWidth,innerHeight);}camera.aspect=innerWidth/innerHeight;
@@ -1397,6 +1409,9 @@ function setStart(d,{save=true}={}){
   stEls.length=0; buildStrip(); lastStage=-1; renderUI.key=null; renderUI();
   if($('#mGantt').classList.contains('open')) buildGantt();
 }
+{const tl=$('#tl'),b=$('#tlMin');const set=m=>{tl.classList.toggle('min',m);b.textContent=m?'▴ Ver etapas':'▾ Achicar';try{localStorage.setItem('sum-tlmin',m?'1':'0');}catch(e){}};
+ let m=window.self!==window.top;try{const v=localStorage.getItem('sum-tlmin');if(v!==null)m=v==='1';}catch(e){}
+ set(m);b.addEventListener('click',()=>set(!tl.classList.contains('min')));}
 $('#startIn').addEventListener('change',e=>{const d=parseISO(e.target.value);if(d)setStart(d);});
 $('#satIn').addEventListener('change',e=>{SAT=e.target.checked;setStart(parseISO($('#startIn').value)||START);});
 {const h=location.hash.replace('#','');let d=null,m=/^inicio-(\d{4}-\d{2}-\d{2})(-sab)?$/.exec(h);
