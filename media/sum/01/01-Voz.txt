@@ -1,0 +1,7 @@
+00:00:04,000 Arriba de todo están los planos de tu obra.
+00:00:09,000 Pasalos con las flechas o deslizando el dedo.
+00:00:14,000 Si tocás uno, se ve grande para mirarlo con detalle.
+00:00:21,000 Abajo de cada plano dice qué muestra.
+00:00:25,000 La planta, la fachada, la instalación eléctrica,
+00:00:30,000 etcétera, etcétera.
+00:00:33,000 Son los mismos que va a usar el constructor.
