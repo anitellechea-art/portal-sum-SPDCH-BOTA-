@@ -1,0 +1,29 @@
+1
+00:00:04,000 --> 00:00:07,240
+Acá están todos los planos
+ordenados.
+
+2
+00:00:09,000 --> 00:00:12,740
+Tocá un tema, como instalaciones o
+carpinterías,
+
+3
+00:00:14,000 --> 00:00:16,380
+y te quedan solo esos.
+
+4
+00:00:18,000 --> 00:00:22,240
+Con Vista previa lo mirás grande
+sin descargar nada.
+
+5
+00:00:25,000 --> 00:00:28,940
+Cada plano tiene su número, de A-01
+a A-17,
+
+6
+00:00:31,000 --> 00:00:36,568
+para que lo encuentres fácil cuando
+hables con el constructor.
+
